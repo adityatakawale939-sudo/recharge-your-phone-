@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recharge Your Phone - 10-Step Smart Plan & Portal Finder</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f1f5f9; color: #0f172a; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 12px; }
+        
+        .container { width: 100%; max-width: 480px; background: #ffffff; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); overflow: hidden; margin-top: 8px; }
+        .header { background: linear-gradient(135deg, #2563eb, #1e40af); color: white; padding: 20px 15px; text-align: center; }
+        .header h1 { font-size: 22px; font-weight: 700; }
+        .header p { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+
+        .progress-wrapper { background: #f8fafc; padding: 12px 20px; border-bottom: 1px solid #e2e8f0; }
+        .progress-text { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+        .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 10%; background: #2563eb; transition: width 0.3s ease; }
+
+        .step-box { display: none; padding: 20px; animation: fadeIn 0.3s ease; }
+        .step-box.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { font-size: 17px; margin-bottom: 12px; color: #1e293b; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .card-opt { border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; font-size: 14px; font-weight: 600; transition: 0.2s; }
+        .card-opt:hover, .card-opt.selected { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+
+        .list-opt { border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; transition: 0.2s; }
+        .list-opt:hover, .list-opt.selected { border-color: #2563eb; background: #eff6ff; font-weight: 600; }
+
+        select { width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 12px; outline: none; }
+
+        .btn { width: 100%; padding: 13px; background: #2563eb; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 6px; text-decoration: none; display: inline-block; text-align: center; }
+        .btn:hover { background: #1d4ed8; }
+        .btn-green { background: #10b981; }
+        .btn-green:hover { background: #059669; }
+        .btn-back { background: #e2e8f0; color: #475569; margin-top: 8px; font-size: 13px; padding: 10px; }
+
+        .ad-slot { width: 100%; min-height: 90px; background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 10px; margin: 14px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; color: #64748b; font-size: 12px; }
+        .ad-label { background: #e2e8f0; color: #475569; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; text-transform: uppercase; }
+
+        .summary-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 13px; text-align: left; line-height: 1.6; margin-bottom: 12px; }
+        .footer-note { font-size: 11px; color: #64748b; text-align: center; margin-top: 14px; max-width: 480px; line-height: 1.4; }
+    </style>
+    <!-- YAHAN MONETAG / ADSTERRA KA HEAD POPUNDER YA SOCIAL BAR SCRIPT LAGAYEIN -->
+</head>
+<body>
+
+    <div class="container" style="box-shadow: none; background: transparent;">
+        <div class="ad-slot">
+            <span class="ad-label">Advertisement (Top Banner)</span>
+            <!-- TOP BANNER AD SCRIPT -->
+            <p>320x50 / 728x90 Top Banner Ad</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📱 Recharge Your Phone</h1>
+            <p>10-Step Smart Plan Selector & Official Portal Guide</p>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-text">
+                <span id="stepLabel">Step 1 of 10</span>
+                <span id="percentLabel">10% Completed</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="step-box active" id="step1">
+            <h2>Step 1: Apna Telecom Operator Chunein</h2>
+            <div class="grid-2">
+                <div class="card-opt" onclick="pick('operator', 'Reliance Jio', 'https://jio.com', this)">🔵 Jio</div>
+                <div class="card-opt" onclick="pick('operator', 'Airtel', 'https://airtel.in', this)">🔴 Airtel</div>
+                <div class="card-opt" onclick="pick('operator', 'Vi (Vodafone Idea)', 'https://myvi.in', this)">🟡 Vi</div>
+                <div class="card-opt" onclick="pick('operator', 'BSNL', 'https://bsnl.in', this)">🟢 BSNL</div>
+            </div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #1</span><!-- STEP 1 AD --><p>Banner / Native Ad #1</p></div>
+            <button class="btn" onclick="next(1, 'operator')">Next Step ➔</button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-box" id="step2">
+            <h2>Step 2: Apna State / Circle Select Karein</h2>
+            <select id="circleSelect" onchange="userData.circle = this.value">
+                <option value="">-- State / Circle Chunein --</option>
+                <option value="Maharashtra & Goa">Maharashtra & Goa</option>
+                <option value="Delhi NCR">Delhi NCR</option>
+                <option value="UP East / UP West">UP East / UP West</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Other Circle">Other Indian Circle</option>
+            </select>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #2</span><!-- STEP 2 AD --><p>Banner / Native Ad #2</p></div>
+            <button class="btn" onclick="next(2, 'circle')">Next Step ➔</button>
+            <button class="btn btn-back" onclick="go(1)">← Previous</button>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-box" id="step3">
+            <h2>Step 3: Connection Type Kya Hai?</h2>
+            <div class="list-opt" onclick="pick('simType', 'Prepaid Mobile', null, this)"><span>💳 Prepaid Mobile</span><span>➔</span></div>
+            <div class="list-opt" onclick="pick('simType', 'Postpaid Bill', null, this)"><span>📄 Postpaid Connection</span><span>➔</span></div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #3</span><!-- STEP 3 AD --><p>Banner / Native Ad #3</p></div>
+            <button class="btn" onclick="next(3, 'simType')">Next Step ➔</button>
+            <button class="btn btn-back" onclick="go(2)">← Previous</button>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-box" id="step4">
+            <h2>Step 4: Handset Network Support</h2>
+            <div class="list-opt" onclick="pick('network', '5G Smartphone (Unlimited 5G)', null, this)"><span>🚀 5G Handset (Unlimited 5G Eligible)</span><span>➔</span></div>
+            <div class="list-opt" onclick="pick('network', '4G / Keypad Phone', null, this)"><span>📶 4G Smartphone / Basic Phone</span><span>➔</span></div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #4</span><!-- STEP 4 AD --><p>Banner / Native Ad #4</p></div>
+            <button class="btn" onclick="next(4, 'network')">Next Step ➔</button>
+            <button class="btn btn-back" onclick="go(3)">← Previous</button>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step-box" id="step5">
+            <h2>Step 5: Rozana Kitna Data Chahiye?</h2>
+            <div class="list-opt" onclick="pick('data', '1GB / Day', null, this)"><span>📊 1GB per Day (Light Use)</span><span>➔</span></div>
+            <div class="list-opt" onclick="pick('data', '1.5GB - 2GB / Day', null, this)"><span>🔥 1.5GB to 2GB per Day (Popular)</span><span>➔</span></div>
+            <div class="list-opt" onclick="pick('data', 'Data Add-on Only', null, this)"><span>⚡ Sirf Extra Data Booster</span><span>➔</span></div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #5</span><!-- STEP 5 AD --><p>Banner / Native Ad #5</p></div>
+            <button class="btn" onclick="next(5, 'data')">Next Step ➔</button>
+            <button class="btn btn-back" onclick="go(4)">← Previous</button>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="step-box" id="step6">
+            <h2>Step 6: Plan Validity Kitne Din Ki Ho?</h2>
+            <div class="grid-2">
+                <div class="card-opt" onclick="pick('validity', '28 Days', null, this)">📅 28 Days</div>
+                <div class="card-opt" onclick="pick('validity', '56 Days', null, this)">📅 56 Days</div>
+                <div class="card-opt" onclick="pick('validity', '84 Days', null, this)">📅 84 Days</div>
+                <div class="card-opt" onclick="pick('validity', '365 Days', null, this)">📅 365 Days</div>
+            </div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #6</span><!-- STEP 6 AD --><p>Banner / Native Ad #6</p></div>
+            <button class="btn" onclick="next(6, 'validity')">Next Step ➔</button>
+            <button class="btn btn-back" onclick="go(5)">← Previous</button>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="step-box" id="step7">
+            <h2>Step 7: Kya Aapko OTT Subscription Chahiye?</h2>
+            <div class="list-opt" onclick="pick('ott', 'No OTT (Budget Plan)', null, this)"><span>💰 Nahi, Sirf Sasta Plan Chahiye</span><span>➔</span></div>
+            <div class="list-opt" onclick="pick('ott', 'OTT Bundle Included', null, this)"><span>🎬 Haan, OTT Bundle Chahiye</span><span>➔</span></div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #7</span><!-- STEP 7 AD --><p>Banner / Native Ad #7</p></div>
+            <button class="btn" onclick="next(7, 'ott')">Next Step ➔</button>
+            <button class="btn btn-back" onclick="go(6)">← Previous</button>
+        </div>
+
+        <!-- STEP 8 -->
+        <div class="step-box" id="step8">
+            <h2>Step 8: Aapka Budget Range Kya Hai?</h2>
+            <div class="grid-2">
+                <div class="card-opt" onclick="pick('budget', 'Under ₹250', null, this)">Under ₹250</div>
+                <div class="card-opt" onclick="pick('budget', '₹250 - ₹500', null, this)">₹250 - ₹500</div>
+                <div class="card-opt" onclick="pick('budget', '₹500 - ₹900', null, this)">₹500 - ₹900</div>
+                <div class="card-opt" onclick="pick('budget', '₹900+', null, this)">₹900+</div>
+            </div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #8</span><!-- STEP 8 AD --><p>Banner / Native Ad #8</p></div>
+            <button class="btn" onclick="next(8, 'budget')">Next Step ➔</button>
+            <button class="btn btn-back" onclick="go(7)">← Previous</button>
+        </div>
+
+        <!-- STEP 9 -->
+        <div class="step-box" id="step9">
+            <h2>Step 9: Official Recharge Website Chunein</h2>
+            <div class="list-opt" onclick="pickPortal('Direct Operator Official Site', userData.opUrl, this)"><span>🌐 Direct <strong id="opLabel">Operator</strong> Site</span><span>Best</span></div>
+            <div class="list-opt" onclick="pickPortal('Paytm Official Recharge', 'https://paytm.com', this)"><span>💳 Paytm Official Site</span><span>UPI</span></div>
+            <div class="list-opt" onclick="pickPortal('Amazon Pay Recharge', 'https://amazon.in', this)"><span>🛒 Amazon Pay Official Site</span><span>Offers</span></div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #9</span><!-- STEP 9 AD --><p>Banner / Native Ad #9</p></div>
+            <button class="btn" onclick="finishSteps()">Generate Final Link ➔</button>
+            <button class="btn btn-back" onclick="go(8)">← Previous</button>
+        </div>
+
+        <!-- STEP 10 -->
+        <div class="step-box" id="step10" style="text-align: center;">
+            <h2>✅ Step 10: Official Link Taiyar Hai!</h2>
+            <div class="summary-box" id="finalSummary"></div>
+            <div class="ad-slot"><span class="ad-label">Ad Slot #10 (High CPM)</span><!-- STEP 10 AD --><p>Final Screen High-Visibility Ad #10</p></div>
+            <a id="redirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green">Open Official Recharge Website ↗</a>
+            <button class="btn btn-back" onclick="location.reload()">Start New Search</button>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <strong>Disclaimer:</strong> "Recharge Your Phone" ek free plan-finder aur directory website hai. Hum kisi bhi user se bank details, OTP, ya payment nahi lete aur na hi free recharge ka daawa karte hain. Aakhri step par aapko seedha chuni gayi official website par bheja jaata hai.
+    </div>
+
+    <script>
+        const userData = {
+            operator: "",
+            opUrl: "",
+            circle: "",
+            simType: "",
+            network: "",
+            data: "",
+            validity: "",
+            ott: "",
+            budget: "",
+            portalName: "",
+            finalUrl: ""
+        };
+
+        function go(stepNum) {
+            document.querySelectorAll('.step-box').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNum).classList.add('active');
+            document.getElementById('stepLabel').innerText = `Step ${stepNum} of 10`;
+            document.getElementById('percentLabel').innerText = `${stepNum * 10}% Completed`;
+            document.getElementById('progressFill').style.width = `${stepNum * 10}%`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function pick(key, val, url, el) {
+            userData[key] = val;
+            if (url) userData.opUrl = url;
+            const parent = el.parentElement;
+            parent.querySelectorAll('.card-opt, .list-opt').forEach(item => item.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function pickPortal(name, url, el) {
+            userData.portalName = name;
+            userData.finalUrl = url;
+            const parent = el.parentElement;
+            parent.querySelectorAll('.list-opt').forEach(item => item.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function next(currentStep, requiredKey) {
+            if (!userData[requiredKey]) {
+                alert("Kripya aage badhne ke liye ek option select karein!");
+                return;
+            }
+            if (currentStep === 8) {
+                document.getElementById('opLabel').innerText = userData.operator;
+            }
+            go(currentStep + 1);
+        }
+
+        function finishSteps() {
+            if (!userData.finalUrl) {
+                alert("Kripya ek official website select karein!");
+                return;
+            }
+            document.getElementById('finalSummary').innerHTML = `
+                <strong>Operator:</strong> ${userData.operator} (${userData.circle})<br>
+                <strong>Connection:</strong> ${userData.simType} | ${userData.network}<br>
+                <strong>Preference:</strong> ${userData.data} • ${userData.validity}<br>
+                <strong>OTT & Budget:</strong> ${userData.ott} (${userData.budget})<br>
+                <strong>Selected Portal:</strong> ${userData.portalName}
+            `;
+            document.getElementById('redirectLink').href = userData.finalUrl;
+            go(10);
+        }
+    </script>
+</body>
+</html>
